@@ -1,0 +1,210 @@
+body, html { margin: 0; padding: 0; height: 100%; background: #000; font-family: 'Courier New', Courier, monospace; }
+
+#map { 
+    height: 100vh; 
+    width: 100vw; 
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1; 
+    background: #000;
+}
+
+/* Position the portal as a sidebar */
+#ui-overlay {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    bottom: 20px; /* Changed from 0 to give it a floating 'terminal' look */
+    width: 280px;
+    background: rgba(0, 20, 0, 0.85);
+    border: 1px solid #0f0;
+    box-shadow: 0 0 15px rgba(0, 255, 0, 0.2);
+    z-index: 1000;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    pointer-events: auto; 
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+#ui-overlay h1 {
+    font-size: 1.2rem;
+    margin-bottom: 30px;
+    border-bottom: 1px solid #0f0;
+    padding-bottom: 10px;
+}
+
+/* Add a scanline effect to the sidebar */
+#ui-overlay::before {
+    content: " ";
+    display: block;
+    position: absolute;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 255, 0, 0.1) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.05), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.05));
+    z-index: 1001;
+    background-size: 100% 4px, 3px 100%;
+    pointer-events: none;
+}
+
+/* Make the map "glitch" slightly on impact */
+@keyframes map-shake {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(4px, 4px); }
+    50% { transform: translate(-4px, -4px); }
+    75% { transform: translate(2px, -2px); }
+    100% { transform: translate(0,0); }
+}
+
+.shake {
+    animation: map-shake 0.3s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+.control-panel {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Centralize the explosion icons */
+.explosion-flash, .explosion-ring, .missile-sprite {
+    /* Remove the -50% margins; iconAnchor in JS handles this better */
+    margin: 0; 
+}
+
+#launch-btn {
+    background: #440000;
+    color: white;
+    border: 2px solid red;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+}
+
+#launch-btn:not(:disabled) {
+    background: #aa0000;
+    box-shadow: 0 0 15px red;
+}
+
+#launch-btn:disabled {
+    border-color: #444;
+    color: #444;
+    cursor: not-allowed;
+}
+
+/* The Missile Animation */
+.missile {
+    width: 10px; height: 10px; background: red;
+    border-radius: 50%; position: absolute;
+    box-shadow: 0 0 15px red;
+    animation: impact 1s ease-in forwards;
+}
+
+@keyframes impact {
+    0% { transform: scale(5); opacity: 0; }
+    50% { opacity: 1; }
+    100% { transform: scale(1); opacity: 1; background: orange; }
+}
+
+/* The missile "head" */
+.missile-head {
+    width: 8px;
+    height: 8px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ff4500, 0 0 20px #ff4500;
+}
+
+/* The expanding shockwave */
+.explosion-ring {
+    border: 2px solid #ff4500;
+    border-radius: 50%;
+    background: rgba(255, 69, 0, 0.2);
+    animation: shockwave 0.8s ease-out forwards;
+}
+
+@keyframes shockwave {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(4); opacity: 0; }
+}
+
+/* The curved flight path line */
+.missile-path {
+    stroke: rgba(255, 69, 0, 0.6);
+    stroke-width: 2;
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+    animation: drawPath 1.2s ease-in forwards;
+    fill: none;
+}
+
+@keyframes drawPath {
+    to { stroke-dashoffset: 0; }
+}
+
+
+
+/* ... keep your existing body and control-panel styles ... */
+
+/* The actual moving missile projectile */
+.missile-sprite {
+    width: 6px;
+    height: 6px;
+    background: #fff;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #ffcc00, 0 0 20px #ff4500;
+    z-index: 1001;
+}
+
+/* The impact "Flash" */
+.explosion-flash {
+    background: white;
+    border-radius: 50%;
+    animation: flash 0.2s ease-out forwards;
+}
+
+/* The lingering "Shockwave" */
+.explosion-ring {
+    border: 2px solid #ff4500;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255,69,0,1) 0%, rgba(0,0,0,0) 70%);
+    animation: shockwave 1s ease-out forwards;
+}
+
+@keyframes flash {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(12); opacity: 0; }
+}
+
+@keyframes shockwave {
+    0% { transform: scale(0); opacity: 1; }
+    100% { transform: scale(6); opacity: 0; }
+}
+
+/* Faint smoke trail */
+.missile-path {
+    stroke-opacity: 0.3;
+    stroke-dasharray: 4;
+}
+
+
+/* Ensure markers and animations are always above the map tiles */
+.leaflet-marker-icon, 
+.leaflet-marker-shadow, 
+.leaflet-pane {
+    z-index: 500 !important;
+}
+
+/* Optional: Make the crosshair pulse so it's easier to see multiple targets */
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.8; }
+    50% { transform: scale(1.2); opacity: 1; }
+    100% { transform: scale(1); opacity: 0.8; }
+}
+
+.leaflet-interactive {
+    animation: pulse 1.5s infinite ease-in-out;
+}

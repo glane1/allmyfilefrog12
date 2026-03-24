@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Missile Command: Global Edition</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css" />
+
+    <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/leaflet-curve@1.0.0/leaflet.curve.min.js"></script>
+  </head>
+  <body>
+    <div id="ui-overlay">
+      <h1>PH GLOBAL DEFENSE PORTAL</h1>
+      <div class="control-panel">
+        <p id="status">READY: SELECT TARGET ON MAP</p>
+        <p id="coords">Target: -- , --</p>
+        <button id="launch-btn" disabled>CONFIRM LAUNCH</button>
+      </div>
+    </div>
+    <div id="map"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>

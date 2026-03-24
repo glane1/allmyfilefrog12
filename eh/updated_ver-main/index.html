@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rock-Paper-Scissors Arena</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="container">
+    <div class="header">
+      <h1>Bato-Bato Pick</h1>
+      <button id="helpBtn" class="help-toggle" onclick="openHelp()" aria-label="How to play">❓</button>
+    </div>
+
+    <div class="mode-selector" role="tablist" aria-label="Difficulty modes">
+      <button class="mode-btn active" data-mode="normal" role="tab" aria-selected="true">Normal</button>
+      <button class="mode-btn" data-mode="intermediate" role="tab" aria-selected="false">Intermediate</button>
+      <button class="mode-btn" data-mode="hard" role="tab" aria-selected="false">Hard</button>
+      <div class="mode-note">AI win: <span id="modeProbLabel">~40%</span></div>
+    </div>
+    <div class="choices" role="group" aria-label="Choose rock, paper, or scissors">
+      <button class="choice-btn" onclick="playGame('rock')">👊</button>
+      <button class="choice-btn" onclick="playGame('paper')">🖐</button>
+      <button class="choice-btn" onclick="playGame('scissors')">✌️</button>
+    </div>
+
+    <div id="playerDisplay" class="display-box">PLAYER: —</div>
+    <div id="computerDisplay" class="display-box">COMPUTER: —</div>
+    
+    <div id="resultDisplay" class="result"></div>
+    <div id="matchStatus" class="match-status"></div>
+
+    <div class="score-board">
+      <div class="score-card">
+        <span class="label">PLAYER</span>
+        <span id="playerScoreDisplay" class="score-num">0</span>
+      </div>
+      <div class="score-card">
+        <span class="label">AI</span>
+        <span id="computerScoreDisplay" class="score-num">0</span>
+      </div>
+    </div>
+
+    <div id="streakDisplay" class="streak-badge"></div>
+
+    <button id="resetBtn" class="reset-btn" onclick="resetGame()">REMATCH</button>
+
+    <div id="helpModal" class="modal">
+      <div class="modal-content">
+        <h2>How to Play</h2>
+        <ul class="rules-list">
+          <li>👊 <strong>Rock</strong> beats Scissors</li>
+          <li>🖐 <strong>Paper</strong> beats Rock</li>
+          <li>✌️ <strong>Scissors</strong> beats Paper</li>
+        </ul>
+        <p>First to <strong>5 points</strong> wins the match!</p>
+        <button class="close-btn" onclick="closeHelp()">GOT IT!</button>
+      </div>
+    </div>
+  </main>
+
+  <script src="index.js"></script>
+</body>
+</html>

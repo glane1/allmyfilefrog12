@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bato-Bato Pick: Multiplayer</title>
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="game.css" />
+  </head>
+  <body>
+    <main class="container">
+      <div class="header">
+        <div class="top-bar">
+          <div class="user-greeting" id="mpGameUserGreeting"></div>
+          <div class="top-controls">
+            <button id="mpGameLeaveBtn" class="control-btn logout-btn">
+              Leave Room
+            </button>
+          </div>
+        </div>
+        <h1
+          style="
+            color: #fff;
+            font-size: 2.1em;
+            letter-spacing: 1px;
+            text-shadow: 0 2px 8px #0002;
+          "
+        >
+          Bato-Bato Pick: Multiplayer
+        </h1>
+        <div class="mp-room-code" id="mpGameRoomCode"></div>
+      </div>
+      <div class="mp-status" id="mpGameStatus">Waiting for opponent...</div>
+      <div id="mpGamePlayers" class="mp-players"></div>
+      <div id="mpGameScore" class="mp-score-board">
+        Score: You 0 - 0 Opponent | Round: 1
+      </div>
+      <div class="choices" id="mpGameMoveArea" style="display: none">
+        <button class="choice-btn mp-move-btn" data-move="rock">👊</button>
+        <button class="choice-btn mp-move-btn" data-move="paper">🖐</button>
+        <button class="choice-btn mp-move-btn" data-move="scissors">✌️</button>
+      </div>
+      <div id="mpGameResult" class="result"></div>
+      <button id="mpGameRematchBtn" class="rematch-btn">Rematch</button>
+    </main>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+    <script src="firebase-config.js"></script>
+    <script src="multiplayer-game.js"></script>
+  </body>
+</html>

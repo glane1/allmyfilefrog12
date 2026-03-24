@@ -1,0 +1,417 @@
+/* ============================================================= */
+/* COMPREHENSIVE RESPONSIVE DESIGN IMPROVEMENTS - CHECKLIST BASED */
+/* ============================================================= */
+
+/* --- 1. FOCUS STATES FOR KEYBOARD NAVIGATION (Accessibility) --- */
+button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+.choice-btn:focus-visible {
+  outline: 3px solid #fbbf24;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 4px rgba(251, 191, 36, 0.3);
+}
+
+.control-btn:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 2px;
+}
+
+.mp-action-btn:focus-visible {
+  outline: 2px solid #222;
+  outline-offset: 2px;
+}
+
+/* --- 2. REDUCED MOTION FOR ACCESSIBILITY --- */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- 3. TOUCH TARGET SIZING (Minimum 44-48px for accessibility) --- */
+button {
+  min-height: 44px;
+  min-width: 44px;
+  touch-action: manipulation;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  min-height: 44px;
+  font-size: 16px; /* Prevent iOS zoom on input focus */
+}
+
+/* --- 4. ULTRA-WIDE SCREEN SUPPORT (1025px+) --- */
+@media (min-width: 1025px) {
+  .container {
+    max-width: 600px;
+    padding: 2.5em 3em;
+    margin: 2.5em auto;
+  }
+
+  .header {
+    padding: 0 2em;
+  }
+
+  h1 {
+    font-size: 2.8rem;
+  }
+
+  .choices {
+    gap: 2em;
+    padding: 1em;
+  }
+
+  .choice-btn {
+    width: clamp(90px, 22vw, 120px);
+    height: clamp(90px, 22vw, 120px);
+    font-size: 2.8rem;
+  }
+
+  .score-board {
+    gap: 3em;
+    margin: 2em 0;
+  }
+
+  .score-card {
+    padding: 1.2em 1.5em;
+  }
+
+  .score-num {
+    font-size: 2.4rem;
+  }
+
+  .mode-selector {
+    gap: 1.5em;
+    padding: 1.2em;
+  }
+
+  .mode-btn {
+    padding: 0.8em 1.6em;
+    font-size: 1.05rem;
+  }
+
+  .mp-glass-card {
+    max-width: 650px;
+    padding: 3em 2.5em;
+  }
+
+  .mp-step-row {
+    gap: 3em;
+  }
+
+  .mp-step {
+    max-width: 200px;
+    padding: 1.5em 1.2em;
+  }
+
+  .reset-btn {
+    padding: 0.9em 2.5em;
+    font-size: 1.15rem;
+  }
+
+  .rematch-btn {
+    padding: 0.8em 2.2em;
+    font-size: 1.1rem;
+  }
+}
+
+/* --- 5. IMPROVEMENT: BETTER DISABLED BUTTON STYLING --- */
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.choice-btn:disabled {
+  filter: grayscale(30%);
+  background: rgba(88, 28, 135, 0.3);
+}
+
+/* --- 6. IMPROVEMENT: LARGE TOUCH TARGET BUTTONS --- */
+.control-btn {
+  min-height: 40px;
+  min-width: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mode-btn {
+  min-height: 44px;
+  padding: clamp(8px, 2vw, 12px) clamp(12px, 3vw, 18px);
+}
+
+.reset-btn,
+.rematch-btn {
+  min-height: 48px;
+  padding: clamp(0.6em, 2vw, 0.9em) clamp(1.5em, 5vw, 2.5em);
+}
+
+/* --- 7. IMPROVEMENT: BETTER HOVER STATES ON DESKTOP --- */
+@media (hover: hover) and (pointer: fine) {
+  .choice-btn:hover:not(:disabled) {
+    cursor: grab;
+  }
+
+  .choice-btn:active:not(:disabled) {
+    cursor: grabbing;
+  }
+
+  .control-btn:hover {
+    text-decoration: none;
+  }
+
+  .mode-btn:hover {
+    box-shadow: 0 6px 20px rgba(251, 191, 36, 0.25);
+  }
+
+  .reset-btn:hover,
+  .rematch-btn:hover {
+    box-shadow: 0 8px 25px rgba(251, 191, 36, 0.3);
+  }
+}
+
+/* --- 8. IMPROVEMENT: MOBILE TOUCH FEEDBACK (No Hover on Touch) --- */
+@media (hover: none) and (pointer: coarse) {
+  /* Disable hover effects on touch devices */
+  button:not(:active) {
+    transition: background-color 0.2s, transform 0.1s;
+  }
+
+  /* Active/pressed state for touch */
+  button:active {
+    transform: scale(0.98);
+  }
+
+  /* Remove hover-only visual effects */
+  .control-btn:hover {
+    background: inherit;
+  }
+}
+
+/* --- 9. IMPROVEMENT: BETTER CONTRAST FOR LIGHT MODE (if user prefers) --- */
+@media (prefers-color-scheme: light) {
+  :root {
+    --text-bright: #000;
+    --text-dim: #333;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text-bright: #fff;
+    --text-dim: rgba(255, 255, 255, 0.85);
+  }
+}
+
+/* --- 10. IMPROVEMENT: RESPONSIVE FORM INPUTS --- */
+input[type="text"],
+input[type="email"],
+input[type="password"] {
+  padding: clamp(0.5em, 1.5vw, 0.75em) clamp(0.8em, 2vw, 1em);
+  font-size: clamp(14px, 2vw, 16px);
+  border-radius: 8px;
+}
+
+/* --- 11. IMPROVEMENT: MODAL VISIBILITY ON ALL SIZES --- */
+.modal-content {
+  max-width: clamp(80vw, 90%, 600px);
+  max-height: clamp(60vh, 80vh, 90%);
+  overflow-y: auto;
+  border-radius: 16px;
+}
+
+.modal {
+  padding: clamp(1em, 3vw, 2em);
+}
+
+/* --- 12. IMPROVEMENT: RESPONSIVE TEXT SCALING --- */
+h1 {
+  line-height: 1.2;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.match-status {
+  line-height: 1.4;
+  word-wrap: break-word;
+}
+
+.result {
+  word-wrap: break-word;
+  text-align: center;
+}
+
+/* --- 13. IMPROVEMENT: NO HORIZONTAL SCROLL GUARANTEE --- */
+html,
+body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.container,
+#multiplayerDashboard {
+  width: 100%;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+main {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* --- 14. IMPROVEMENT: BETTER SPACING ON SMALL SCREENS --- */
+@media (max-width: 320px) {
+  .container {
+    padding: clamp(10px, 2vw, 15px);
+  }
+
+  h1 {
+    font-size: 1.4rem;
+    margin: 0.5em 0;
+  }
+
+  .choices {
+    gap: 0.6em;
+  }
+
+  .choice-btn {
+    width: clamp(60px, 16vw, 70px);
+    height: clamp(60px, 16vw, 70px);
+    font-size: 1.6rem;
+  }
+
+  .control-btn {
+    padding: 6px 8px;
+    font-size: 0.75rem;
+  }
+
+  .score-num {
+    font-size: 1.6rem;
+  }
+}
+
+/* --- 15. IMPROVEMENT: BETTER LANDSCAPE MODE ON MOBILE --- */
+@media (max-height: 500px) and (orientation: landscape) {
+  .header {
+    margin-bottom: 0.5em;
+  }
+
+  h1 {
+    font-size: 1.3em;
+    margin: 0.3em 0;
+  }
+
+  .choices {
+    margin: 0.8em 0;
+    gap: 0.8em;
+  }
+
+  .choice-btn {
+    width: clamp(60px, 12vw, 80px);
+    height: clamp(60px, 12vw, 80px);
+    font-size: 1.8rem;
+  }
+
+  .score-board {
+    margin: 0.5em 0;
+  }
+
+  .score-card {
+    padding: 0.6em 0.8em;
+  }
+
+  .reset-btn {
+    padding: 0.5em 1.5em;
+    font-size: 0.9rem;
+  }
+}
+
+/* --- 16. PRINT STYLES FOR TESTING/SHARING --- */
+@media print {
+  body {
+    background: white;
+  }
+
+  .control-btn,
+  .reset-btn,
+  #logoutBtn {
+    display: none;
+  }
+
+  .container {
+    box-shadow: none;
+    border: 1px solid #ccc;
+  }
+}
+
+/* --- 17. IMPROVEMENT: BETTER STACKING FOR NARROW SCREENS --- */
+@media (max-width: 360px) {
+  .top-bar {
+    flex-direction: column;
+    gap: 0.5em;
+  }
+
+  .top-controls {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .user-greeting {
+    text-align: center;
+    width: 100%;
+  }
+
+  .mp-step-row {
+    flex-direction: column;
+    gap: 0.8em;
+  }
+
+  .mp-step-sep {
+    display: none;
+  }
+}
+
+/* --- 18. IMPROVEMENT: HIGH CONTRAST MODE FOR ACCESSIBILITY --- */
+@media (prefers-contrast: more) {
+  .choice-btn {
+    border-width: 4px;
+  }
+
+  .control-btn {
+    border-width: 3px;
+  }
+
+  button {
+    text-decoration: underline;
+  }
+
+  .display-box {
+    border-width: 3px;
+  }
+}
+
+/* --- 19. IMPROVEMENT: BETTER SNAP POINTS FOR SCROLL (if scrolling) --- */
+.modal {
+  scroll-snap-type: y mandatory;
+}
+
+.modal-content {
+  scroll-snap-align: center;
+  scroll-padding: 2em;
+}
+
+/* End of Comprehensive Responsive Design Improvements */
